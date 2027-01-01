@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ValidationProjetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjetController;
 use Illuminate\Support\Facades\Auth;
@@ -52,3 +53,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/projets/{projet}/soumettre', [ProjetController::class, 'soumettre'])
         ->name('projets.soumettre');
 });
+
+Route::middleware('auth')
+    ->prefix('administration/projets')
+    ->name('admin.projets.')
+    ->group(function () {
+        Route::get('/', [ValidationProjetController::class, 'index'])
+            ->name('index');
+
+        Route::post('/{projet}/valider', [ValidationProjetController::class, 'valider'])
+            ->name('valider');
+
+        Route::post('/{projet}/rejeter', [ValidationProjetController::class, 'rejeter'])
+            ->name('rejeter');
+    });
