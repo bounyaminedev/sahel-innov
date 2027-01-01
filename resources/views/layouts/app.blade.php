@@ -97,13 +97,27 @@
                                     href="{{ route('admin.projets.index') }}"
                                     @class([
                                         'rounded-lg px-3 py-2 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950',
-                                        'bg-emerald-900 text-white' => request()->routeIs('admin.projets.*'),
-                                        'text-emerald-50 hover:bg-emerald-900 hover:text-white' => ! request()->routeIs('admin.projets.*'),
+                                        'bg-emerald-900 text-white' => request()->routeIs('admin.projets.index'),
+                                        'text-emerald-50 hover:bg-emerald-900 hover:text-white' => ! request()->routeIs('admin.projets.index'),
                                     ])
-                                    @if (request()->routeIs('admin.projets.*')) aria-current="page" @endif
+                                    @if (request()->routeIs('admin.projets.index')) aria-current="page" @endif
                                 >
                                     Administration des projets
                                 </a>
+
+                                @if (Route::has('admin.projets.mentors.index'))
+                                    <a
+                                        href="{{ route('admin.projets.mentors.index') }}"
+                                        @class([
+                                            'rounded-lg px-3 py-2 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950',
+                                            'bg-emerald-900 text-white' => request()->routeIs('admin.projets.mentors.*', 'admin.projets.mentor.*'),
+                                            'text-emerald-50 hover:bg-emerald-900 hover:text-white' => ! request()->routeIs('admin.projets.mentors.*', 'admin.projets.mentor.*'),
+                                        ])
+                                        @if (request()->routeIs('admin.projets.mentors.*', 'admin.projets.mentor.*')) aria-current="page" @endif
+                                    >
+                                        Attribution des mentors
+                                    </a>
+                                @endif
 
                                 @if (Route::has('admin.comptes.index'))
                                     <a

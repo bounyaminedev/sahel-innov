@@ -116,22 +116,22 @@ un compte non mentor et un projet non validé.
 
 ### Tests de l'histoire utilisateur 2
 
-- [ ] T009 [P] [US2] Créer `tests/Feature/MentoratTest.php` : liste paginée des projets validés pour
+- [X] T009 [P] [US2] Créer `tests/Feature/MentoratTest.php` : liste paginée des projets validés pour
   l'administrateur, attribution, remplacement et perte d'accès de l'ancien mentor, refus d'un compte
   sans rôle mentor, refus sur projet non validé, refus d'un non-administrateur et redirection d'un
   visiteur ; citer `data-model.md` (`Projet.mentor_id`, `Projet.statut`, `User.role`).
 
 ### Implémentation de l'histoire utilisateur 2
 
-- [ ] T010 [P] [US2] Créer `app/Http/Requests/UpdateMentorRequest.php` et
+- [X] T010 [P] [US2] Créer `app/Http/Requests/UpdateMentorRequest.php` et
   `app/Http/Controllers/Admin/MentorProjetController.php` : autorisation `attribuerMentor`, liste
   paginée 15/page des projets validés et des comptes mentors, mise à jour de `Projet.mentor_id`
   après validation ; citer `data-model.md` (`Projet.mentor_id`, `Projet.statut`, `User.role`).
-- [ ] T011 [P] [US2] Créer `resources/views/admin/mentors/index.blade.php` : liste paginée des
+- [X] T011 [P] [US2] Créer `resources/views/admin/mentors/index.blade.php` : liste paginée des
   projets validés avec domaine, porteur, mentor actuel ou « Aucun mentor », formulaire de sélection
   d'un compte mentor et états vides ; citer `data-model.md` (`Projet.mentor_id`, `Projet.statut`,
   `Projet.titre`, `Projet.domaine_id`, `User.role`).
-- [ ] T012 [US2] Déclarer dans `routes/web.php` les routes `admin.projets.mentors.index`
+- [X] T012 [US2] Déclarer dans `routes/web.php` les routes `admin.projets.mentors.index`
   (`GET /administration/projets/mentors`, avant les routes avec `{projet}`) et
   `admin.projets.mentor.update` (`PATCH`), puis ajouter le lien d'accès dans
   `resources/views/layouts/app.blade.php` pour l'administrateur (dépend de T010, T011).

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CompteController;
+use App\Http\Controllers\Admin\MentorProjetController;
 use App\Http\Controllers\Admin\ValidationProjetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjetController;
@@ -68,6 +69,12 @@ Route::middleware('auth')
     ->group(function () {
         Route::get('/', [ValidationProjetController::class, 'index'])
             ->name('index');
+
+        Route::get('/mentors', [MentorProjetController::class, 'index'])
+            ->name('mentors.index');
+
+        Route::patch('/{projet}/mentor', [MentorProjetController::class, 'update'])
+            ->name('mentor.update');
 
         Route::post('/{projet}/valider', [ValidationProjetController::class, 'valider'])
             ->name('valider');
