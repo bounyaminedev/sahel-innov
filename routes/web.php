@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CompteController;
 use App\Http\Controllers\Admin\ValidationProjetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjetController;
@@ -66,4 +67,15 @@ Route::middleware('auth')
 
         Route::post('/{projet}/rejeter', [ValidationProjetController::class, 'rejeter'])
             ->name('rejeter');
+    });
+
+Route::middleware('auth')
+    ->prefix('administration/comptes')
+    ->name('admin.comptes.')
+    ->group(function () {
+        Route::get('/', [CompteController::class, 'index'])
+            ->name('index');
+
+        Route::patch('/{user}/role', [CompteController::class, 'updateRole'])
+            ->name('role.update');
     });
