@@ -7,6 +7,16 @@ use App\Models\User;
 
 class ProjetPolicy
 {
+    public function lister(User $user): bool
+    {
+        return true;
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->isPorteur();
+    }
+
     public function viewAny(User $user): bool
     {
         return $user->isAdministrateur();

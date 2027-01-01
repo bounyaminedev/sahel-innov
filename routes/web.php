@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProjetController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -28,3 +29,26 @@ Route::middleware('guest')->group(function () {
 Route::post('/deconnexion', [AuthController::class, 'deconnexion'])
     ->middleware('auth')
     ->name('deconnexion');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/projets', [ProjetController::class, 'index'])
+        ->name('projets.index');
+
+    Route::get('/projets/creer', [ProjetController::class, 'create'])
+        ->name('projets.create');
+
+    Route::post('/projets', [ProjetController::class, 'store'])
+        ->name('projets.store');
+
+    Route::get('/projets/{projet}', [ProjetController::class, 'show'])
+        ->name('projets.show');
+
+    Route::get('/projets/{projet}/modifier', [ProjetController::class, 'edit'])
+        ->name('projets.edit');
+
+    Route::put('/projets/{projet}', [ProjetController::class, 'update'])
+        ->name('projets.update');
+
+    Route::post('/projets/{projet}/soumettre', [ProjetController::class, 'soumettre'])
+        ->name('projets.soumettre');
+});
