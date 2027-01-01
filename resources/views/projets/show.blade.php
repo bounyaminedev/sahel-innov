@@ -4,63 +4,76 @@
 
 @section('content')
     <div class="mx-auto w-full max-w-3xl">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div class="min-w-0">
-                <h1 class="break-words text-2xl font-semibold text-slate-900">{{ $projet->titre }}</h1>
-                <p class="mt-1 text-sm text-slate-600">
-                    Domaine : {{ $projet->domaine->nom }}
-                </p>
-            </div>
+        <div class="mb-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
+                Projets étudiants
+            </p>
+            <div class="mt-1 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="min-w-0">
+                    <h1 class="break-words text-2xl font-semibold tracking-tight text-slate-900">
+                        {{ $projet->titre }}
+                    </h1>
+                    <p class="mt-1 text-sm text-slate-600">
+                        Domaine :
+                        <span class="font-medium text-slate-800">{{ $projet->domaine->nom }}</span>
+                    </p>
+                </div>
 
-            <span class="inline-flex w-fit shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                {{ $projet->libelleStatut() }}
-            </span>
+                <x-status-badge
+                    :statut="$projet->statut"
+                    :libelle="$projet->libelleStatut()"
+                />
+            </div>
         </div>
 
         @if ($projet->statut === App\Models\Projet::STATUT_REJETE && $projet->motif_rejet)
-            <div class="mt-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-                <p class="font-semibold">Motif de rejet</p>
-                <p class="mt-1">{{ $projet->motif_rejet }}</p>
-            </div>
+            <x-alert type="error" title="Motif de rejet" class="mb-6">
+                {{ $projet->motif_rejet }}
+            </x-alert>
         @endif
 
-        <dl class="mt-6 space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-            <div>
-                <dt class="text-sm font-semibold text-slate-700">Équipe</dt>
-                <dd class="mt-1 whitespace-pre-line break-words text-sm text-slate-800">{{ $projet->equipe }}</dd>
-            </div>
-            <div>
-                <dt class="text-sm font-semibold text-slate-700">Résumé</dt>
-                <dd class="mt-1 whitespace-pre-line break-words text-sm text-slate-800">{{ $projet->resume }}</dd>
-            </div>
-        </dl>
+        <x-card padding="p-5 sm:p-6">
+            <dl class="divide-y divide-stone-100">
+                <div class="pb-5">
+                    <dt class="text-sm font-semibold text-slate-700">Équipe</dt>
+                    <dd class="mt-2 whitespace-pre-line break-words text-sm text-slate-800">
+                        {{ $projet->equipe }}
+                    </dd>
+                </div>
+                <div class="pt-5">
+                    <dt class="text-sm font-semibold text-slate-700">Résumé</dt>
+                    <dd class="mt-2 whitespace-pre-line break-words text-sm text-slate-800">
+                        {{ $projet->resume }}
+                    </dd>
+                </div>
+            </dl>
+        </x-card>
 
-        <div class="mt-6 flex flex-wrap gap-2">
-            <a
-                href="{{ route('projets.index') }}"
-                class="inline-flex items-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <x-button
+                :href="route('projets.index')"
+                variant="secondary"
+                class="w-full sm:w-auto"
             >
                 Retour à mes projets
-            </a>
+            </x-button>
 
             @can('update', $projet)
-                <a
-                    href="{{ route('projets.edit', $projet) }}"
-                    class="inline-flex items-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                <x-button
+                    :href="route('projets.edit', $projet)"
+                    variant="secondary"
+                    class="w-full sm:w-auto"
                 >
                     Modifier
-                </a>
+                </x-button>
             @endcan
 
             @can('soumettre', $projet)
-                <form method="POST" action="{{ route('projets.soumettre', $projet) }}">
+                <form method="POST" action="{{ route('projets.soumettre', $projet) }}" class="w-full sm:w-auto">
                     @csrf
-                    <button
-                        type="submit"
-                        class="inline-flex items-center rounded-md bg-emerald-700 px-3 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
-                    >
+                    <x-button type="submit" variant="primary" class="w-full sm:w-auto">
                         Soumettre
-                    </button>
+                    </x-button>
                 </form>
             @endcan
         </div>

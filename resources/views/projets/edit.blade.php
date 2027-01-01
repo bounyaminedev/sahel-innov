@@ -4,96 +4,73 @@
 
 @section('content')
     <div class="mx-auto w-full max-w-2xl">
-        <h1 class="text-2xl font-semibold text-slate-900">Modifier le projet</h1>
-        <p class="mt-2 text-sm text-slate-600">
-            Le projet est actuellement au statut « {{ $projet->libelleStatut() }} ».
-        </p>
+        <div class="mb-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
+                Espace porteur
+            </p>
+            <div class="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Modifier le projet</h1>
+                <x-status-badge
+                    :statut="$projet->statut"
+                    :libelle="$projet->libelleStatut()"
+                />
+            </div>
+            <p class="mt-2 text-sm text-slate-600">
+                Le projet est actuellement au statut « {{ $projet->libelleStatut() }} ».
+            </p>
+        </div>
 
-        <form method="POST" action="{{ route('projets.update', $projet) }}" class="mt-6 space-y-5" novalidate>
-            @csrf
-            @method('PUT')
+        <x-card padding="p-6 sm:p-8">
+            <form method="POST" action="{{ route('projets.update', $projet) }}" class="space-y-5" novalidate>
+                @csrf
+                @method('PUT')
 
-            <div>
-                <label for="titre" class="block text-sm font-medium text-slate-800">Titre</label>
-                <input
-                    id="titre"
+                <x-field
                     name="titre"
+                    label="Titre"
                     type="text"
-                    value="{{ old('titre', $projet->titre) }}"
-                    required
+                    :value="$projet->titre"
+                    :required="true"
                     maxlength="200"
-                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >
-                @error('titre')
-                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+                />
 
-            <div>
-                <label for="resume" class="block text-sm font-medium text-slate-800">Résumé</label>
-                <textarea
-                    id="resume"
+                <x-field
                     name="resume"
-                    rows="4"
-                    required
-                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >{{ old('resume', $projet->resume) }}</textarea>
-                @error('resume')
-                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+                    label="Résumé"
+                    type="textarea"
+                    :value="$projet->resume"
+                    :rows="4"
+                    :required="true"
+                />
 
-            <div>
-                <label for="equipe" class="block text-sm font-medium text-slate-800">Équipe</label>
-                <textarea
-                    id="equipe"
+                <x-field
                     name="equipe"
-                    rows="3"
-                    required
-                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >{{ old('equipe', $projet->equipe) }}</textarea>
-                @error('equipe')
-                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+                    label="Équipe"
+                    type="textarea"
+                    :value="$projet->equipe"
+                    :rows="3"
+                    :required="true"
+                />
 
-            <div>
-                <label for="domaine_id" class="block text-sm font-medium text-slate-800">Domaine</label>
-                <select
-                    id="domaine_id"
+                <x-field
                     name="domaine_id"
-                    required
-                    class="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >
-                    <option value="">Sélectionner un domaine</option>
-                    @foreach ($domaines as $domaine)
-                        <option
-                            value="{{ $domaine->id }}"
-                            @selected((string) old('domaine_id', $projet->domaine_id) === (string) $domaine->id)
-                        >
-                            {{ $domaine->nom }}
-                        </option>
-                    @endforeach
-                </select>
-                @error('domaine_id')
-                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+                    label="Domaine"
+                    type="select"
+                    :value="$projet->domaine_id"
+                    :required="true"
+                    :options="$domaines->pluck('nom', 'id')"
+                    placeholder="Sélectionner un domaine"
+                />
 
-            <div class="flex flex-col gap-3 sm:flex-row">
-                <button
-                    type="submit"
-                    class="inline-flex items-center justify-center rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
-                >
-                    Enregistrer les modifications
-                </button>
-                <a
-                    href="{{ route('projets.index') }}"
-                    class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-                >
-                    Annuler
-                </a>
-            </div>
-        </form>
+                <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+                    <x-button type="submit" variant="primary" class="w-full sm:w-auto">
+                        Enregistrer les modifications
+                    </x-button>
+                    <x-button :href="route('projets.index')" variant="secondary" class="w-full sm:w-auto">
+                        Annuler
+                    </x-button>
+                </div>
+            </form>
+        </x-card>
     </div>
 @endsection

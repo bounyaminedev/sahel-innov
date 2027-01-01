@@ -4,89 +4,69 @@
 
 @section('content')
     <div class="mx-auto w-full max-w-md">
-        <h1 class="text-2xl font-semibold text-slate-900">Créer un compte</h1>
-        <p class="mt-2 text-sm text-slate-600">
-            Inscrivez-vous pour déposer et suivre vos projets d'incubation.
-        </p>
+        <div class="mb-6 text-center">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
+                Espace porteur
+            </p>
+            <h1 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Créer un compte</h1>
+            <p class="mt-2 text-sm text-slate-600">
+                Inscrivez-vous pour déposer et suivre vos projets d'incubation.
+            </p>
+        </div>
 
-        <form method="POST" action="{{ route('inscription.store') }}" class="mt-6 space-y-5" novalidate>
-            @csrf
+        <x-card padding="p-6 sm:p-8">
+            <form method="POST" action="{{ route('inscription.store') }}" class="space-y-5" novalidate>
+                @csrf
 
-            <div>
-                <label for="name" class="block text-sm font-medium text-slate-800">Nom</label>
-                <input
-                    id="name"
+                <x-field
                     name="name"
+                    label="Nom"
                     type="text"
-                    value="{{ old('name') }}"
-                    required
+                    :required="true"
                     maxlength="150"
                     autocomplete="name"
-                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >
-                @error('name')
-                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+                />
 
-            <div>
-                <label for="email" class="block text-sm font-medium text-slate-800">Adresse e-mail</label>
-                <input
-                    id="email"
+                <x-field
                     name="email"
+                    label="Adresse e-mail"
                     type="email"
-                    value="{{ old('email') }}"
-                    required
+                    :required="true"
                     maxlength="255"
                     autocomplete="email"
-                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >
-                @error('email')
-                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+                />
 
-            <div>
-                <label for="password" class="block text-sm font-medium text-slate-800">Mot de passe</label>
-                <input
-                    id="password"
+                <x-field
                     name="password"
+                    label="Mot de passe"
                     type="password"
-                    required
+                    :required="true"
                     minlength="8"
                     autocomplete="new-password"
-                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >
-                <p class="mt-1 text-xs text-slate-500">Au moins 8 caractères.</p>
-                @error('password')
-                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+                    hint="Au moins 8 caractères."
+                />
 
-            <div>
-                <label for="password_confirmation" class="block text-sm font-medium text-slate-800">Confirmer le mot de passe</label>
-                <input
-                    id="password_confirmation"
+                <x-field
                     name="password_confirmation"
+                    label="Confirmer le mot de passe"
                     type="password"
-                    required
+                    :required="true"
                     minlength="8"
                     autocomplete="new-password"
-                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                >
-            </div>
+                />
 
-            <button
-                type="submit"
-                class="w-full rounded-md bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
-            >
-                Créer mon compte
-            </button>
-        </form>
+                <x-button type="submit" variant="primary" size="lg" class="w-full">
+                    Créer mon compte
+                </x-button>
+            </form>
+        </x-card>
 
         <p class="mt-6 text-center text-sm text-slate-600">
             Vous avez déjà un compte ?
-            <a href="{{ route('connexion.create') }}" class="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800">
+            <a
+                href="{{ route('connexion.create') }}"
+                class="font-semibold text-emerald-800 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-emerald-900"
+            >
                 Se connecter
             </a>
         </p>
