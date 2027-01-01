@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'porteur_id',
@@ -64,6 +65,33 @@ class Projet extends Model
     public function domaine(): BelongsTo
     {
         return $this->belongsTo(Domaine::class);
+    }
+
+    public function jalons(): HasMany
+    {
+        return $this->hasMany(Jalon::class);
+    }
+
+    /**
+     * Calculer l'avancement à partir des jalons, sans valeur stockée (RG10).
+     */
+    public function avancement(): int
+    {
+        $jalons = $this->relationLoaded('jalons')
+            ? $this->getRelation('jalons')
+            : $this->jalons()->get(['termine']);
+
+        $total = $jalons->count();
+
+        if ($total === 0) {
+            return 0;
+        }
+
+        $termines = $jalons
+            ->filter(fn (Jalon $jalon): bool => (bool) $jalon->termine)
+            ->count();
+
+        return (int) round(($termines / $total) * 100);
     }
 
     public function libelleStatut(): string

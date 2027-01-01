@@ -29,6 +29,39 @@ class ProjetPolicy
             || $projet->mentor_id === $user->id;
     }
 
+    public function attribuerMentor(User $user, Projet $projet): bool
+    {
+        return $user->isAdministrateur()
+            && $projet->statut === Projet::STATUT_VALIDE;
+    }
+
+    public function suivre(User $user, Projet $projet): bool
+    {
+        return $projet->statut === Projet::STATUT_VALIDE
+            && ($user->isAdministrateur()
+                || $projet->porteur_id === $user->id
+                || $projet->mentor_id === $user->id);
+    }
+
+    public function gererJalons(User $user, Projet $projet): bool
+    {
+        return $user->isPorteur()
+            && $projet->porteur_id === $user->id
+            && $projet->statut === Projet::STATUT_VALIDE;
+    }
+
+    public function commenter(User $user, Projet $projet): bool
+    {
+        return $user->isMentor()
+            && $projet->mentor_id === $user->id
+            && $projet->statut === Projet::STATUT_VALIDE;
+    }
+
+    public function listerEncadres(User $user): bool
+    {
+        return $user->isMentor();
+    }
+
     public function update(User $user, Projet $projet): bool
     {
         return $user->isPorteur()

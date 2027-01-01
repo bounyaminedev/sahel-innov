@@ -32,7 +32,7 @@ tient en **25 tâches maximum**.
 
 **Objectif** : vérifier les prérequis du lot 2 sans ajouter de dépendance ni de migration.
 
-- [ ] T001 Vérifier les prérequis du lot 2 sans aucune modification : confirmer que `phpunit.xml`
+- [X] T001 Vérifier les prérequis du lot 2 sans aucune modification : confirmer que `phpunit.xml`
   cible `sahel_innov_test`, que `tests/TestCase.php` protège la base principale, que
   `database/migrations/2027_01_01_000002_create_sahel_innov_business_tables.php` contient déjà
   `jalons`, `commentaires` et `projets.mentor_id`, et que `composer.json` et `package.json`
@@ -45,15 +45,15 @@ tient en **25 tâches maximum**.
 **Objectif** : modèles, relations, factories et policies partagés par les histoires. Aucune
 histoire ne commence avant la fin de cette phase.
 
-- [ ] T002 [P] Créer `app/Models/Jalon.php`, `app/Models/Commentaire.php`,
+- [X] T002 [P] Créer `app/Models/Jalon.php`, `app/Models/Commentaire.php`,
   `database/factories/JalonFactory.php` et `database/factories/CommentaireFactory.php` avec les
   relations et casts conformes à `data-model.md` (`Jalon.projet_id`, `Jalon.titre`, `Jalon.echeance`,
   `Jalon.termine`, `Commentaire.jalon_id`, `Commentaire.auteur_id`, `Commentaire.contenu`).
-- [ ] T003 [P] Étendre `app/Models/Projet.php` avec la relation `jalons()` et la méthode
+- [X] T003 [P] Étendre `app/Models/Projet.php` avec la relation `jalons()` et la méthode
   `avancement()` (0 % sans jalon, arrondi à l'entier le plus proche, jamais stocké), et
   `app/Models/User.php` avec `projetsEncadres()` et `commentaires()`, conformément à
   `data-model.md` (`Projet.mentor_id`, `Projet.statut`, `Jalon.termine`).
-- [ ] T004 [P] Étendre `app/Policies/ProjetPolicy.php` avec `attribuerMentor`, `suivre`,
+- [X] T004 [P] Étendre `app/Policies/ProjetPolicy.php` avec `attribuerMentor`, `suivre`,
   `gererJalons`, `commenter` et `listerEncadres` conformément à `data-model.md`
   (`Projet.statut`, `Projet.porteur_id`, `Projet.mentor_id`, `User.role`) et à la matrice d'accès ;
   le garde-fou de rôle mentor est traité dans l'histoire 5.
@@ -76,7 +76,7 @@ publique sans aucune coordonnée étudiante.
 
 > Écrire les tests d'abord et vérifier qu'ils échouent avant l'implémentation.
 
-- [ ] T005 [P] [US1] Créer `tests/Feature/VitrineTest.php` : accès public sans authentification,
+- [X] T005 [P] [US1] Créer `tests/Feature/VitrineTest.php` : accès public sans authentification,
   seuls les projets validés apparaissent, recherche insensible à la casse sur titre/résumé/équipe,
   filtre de domaine et combinaison recherche + filtre, pagination avec conservation des critères,
   fiche publique sans e-mail ni téléphone, `404` pour un projet non validé, états vides ; citer
@@ -85,18 +85,18 @@ publique sans aucune coordonnée étudiante.
 
 ### Implémentation de l'histoire utilisateur 1
 
-- [ ] T006 [P] [US1] Créer `app/Http/Controllers/VitrineController.php` : action `index` filtrée
+- [X] T006 [P] [US1] Créer `app/Http/Controllers/VitrineController.php` : action `index` filtrée
   strictement sur `statut = valide`, recherche `ILIKE` sur titre/résumé/équipe, filtre `domaine`
   combinable, pagination 9/page avec `withQueryString()` ; action `show` renvoyant `404` si le
   projet n'est pas validé et ne chargeant que `domaine` ; citer `data-model.md`
   (`Projet.statut`, `Projet.titre`, `Projet.resume`, `Projet.equipe`, `Projet.domaine_id`,
   `Domaine.nom`).
-- [ ] T007 [P] [US1] Créer `resources/views/vitrine/index.blade.php` et
+- [X] T007 [P] [US1] Créer `resources/views/vitrine/index.blade.php` et
   `resources/views/vitrine/show.blade.php` avec les composants existants, formulaire de recherche
   et filtre de domaine, pagination, états vides et affichage limité aux champs publics ; citer
   `data-model.md` (`Projet.titre`, `Projet.resume`, `Projet.equipe`, `Projet.domaine_id`,
   `Domaine.nom`, `User.email`, `User.telephone`).
-- [ ] T008 [US1] Déclarer dans `routes/web.php` les routes publiques `vitrine.index` et
+- [X] T008 [US1] Déclarer dans `routes/web.php` les routes publiques `vitrine.index` et
   `vitrine.show` sans middleware `auth`, et ajouter le lien `Vitrine` dans
   `resources/views/layouts/app.blade.php` (dépend de T006, T007).
 

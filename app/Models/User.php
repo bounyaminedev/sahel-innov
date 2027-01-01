@@ -50,6 +50,16 @@ class User extends Authenticatable
         return $this->hasMany(Projet::class, 'porteur_id');
     }
 
+    public function projetsEncadres(): HasMany
+    {
+        return $this->hasMany(Projet::class, 'mentor_id');
+    }
+
+    public function commentaires(): HasMany
+    {
+        return $this->hasMany(Commentaire::class, 'auteur_id');
+    }
+
     public function isPorteur(): bool
     {
         return $this->role === self::ROLE_PORTEUR;

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CompteController;
 use App\Http\Controllers\Admin\ValidationProjetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjetController;
+use App\Http\Controllers\VitrineController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +13,12 @@ Route::get('/', function () {
         ? redirect('/projets')
         : redirect()->route('connexion.create');
 })->name('accueil');
+
+Route::get('/vitrine', [VitrineController::class, 'index'])
+    ->name('vitrine.index');
+
+Route::get('/vitrine/{projet}', [VitrineController::class, 'show'])
+    ->name('vitrine.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/inscription', [AuthController::class, 'showInscription'])

@@ -44,6 +44,18 @@
                         aria-label="Navigation principale"
                         class="flex w-full flex-wrap items-center gap-2 text-sm sm:w-auto sm:justify-end"
                     >
+                        <a
+                            href="{{ route('vitrine.index') }}"
+                            @class([
+                                'rounded-lg px-3 py-2 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950',
+                                'bg-emerald-900 text-white' => request()->routeIs('vitrine.*'),
+                                'text-emerald-50 hover:bg-emerald-900 hover:text-white' => ! request()->routeIs('vitrine.*'),
+                            ])
+                            @if (request()->routeIs('vitrine.*')) aria-current="page" @endif
+                        >
+                            Vitrine
+                        </a>
+
                         @guest
                             <a
                                 href="{{ route('connexion.create') }}"
