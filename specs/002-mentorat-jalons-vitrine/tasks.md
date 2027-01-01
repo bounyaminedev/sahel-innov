@@ -262,10 +262,22 @@ possible.
 
 **Objectif** : mettre à jour la documentation de navigation et vérifier l'ensemble du lot.
 
-- [ ] T025 Mettre à jour la table de navigation de `docs/design.md` (lien `Vitrine`, lien mentor
-  vers `mentor.projets.index`, accès administrateur à l'attribution des mentors), puis exécuter
-  `php artisan test`, `vendor/bin/pint --test` et `php artisan view:cache` ; vérifier
-  `quickstart.md`, l'absence de dépendance ajoutée et l'absence de modification de schéma.
+- [ ] T025 Compléter `database/seeders/DatabaseSeeder.php` sans factories ni Faker : attribuer le
+  compte mentor de démonstration au projet validé « Irrigation intelligente des périmètres
+  maraîchers » uniquement si `mentor_id` est vide, créer 3 jalons (dont 1 avec `termine = true`)
+  et 1 commentaire du mentor sur le jalon terminé uniquement s'ils sont absents ; garantir
+  l'idempotence par des clés stables et des vérifications d'existence, et ne jamais écraser les
+  comptes, domaines, projets, `Projet.mentor_id`, `Projet.statut`, `Jalon.titre`, `Jalon.echeance`,
+  `Jalon.termine` ni `Commentaire.contenu` modifiés pendant la démonstration ; conserver les
+  comptes/domaines/projets existants (3/3/4) et citer `data-model.md` (`Projet.mentor_id`,
+  `Projet.statut`, `Jalon.titre`, `Jalon.echeance`, `Jalon.termine`, `Commentaire.auteur_id`,
+  `Commentaire.contenu`). Compléter `tests/Feature/DatabaseSeederTest.php` pour vérifier
+  l'attribution du mentor, les 3 jalons dont 1 terminé, le commentaire, l'idempotence et la
+  non-surcharge après modification. Mettre à jour `docs/design.md` (navigation `Vitrine`, mentor
+  vers `mentor.projets.index`, administration vers l'attribution des mentors) et `quickstart.md`
+  (données de démonstration préchargées), puis exécuter `php artisan test`,
+  `vendor/bin/pint --test` et `php artisan view:cache` ; vérifier l'absence de dépendance ajoutée
+  et de modification de schéma.
 
 **Point de contrôle** : suite complète verte, formatage conforme, vues compilables et navigation
 documentée.
