@@ -4,7 +4,9 @@ use App\Http\Controllers\Admin\CompteController;
 use App\Http\Controllers\Admin\MentorProjetController;
 use App\Http\Controllers\Admin\ValidationProjetController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\JalonController;
 use App\Http\Controllers\ProjetController;
+use App\Http\Controllers\SuiviProjetController;
 use App\Http\Controllers\VitrineController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -61,6 +63,20 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/projets/{projet}/soumettre', [ProjetController::class, 'soumettre'])
         ->name('projets.soumettre');
+
+    Route::get('/projets/{projet}/suivi', [SuiviProjetController::class, 'show'])
+        ->name('projets.suivi');
+
+    Route::post('/projets/{projet}/jalons', [JalonController::class, 'store'])
+        ->name('projets.jalons.store');
+
+    Route::put('/projets/{projet}/jalons/{jalon}', [JalonController::class, 'update'])
+        ->scopeBindings()
+        ->name('projets.jalons.update');
+
+    Route::patch('/projets/{projet}/jalons/{jalon}/terminer', [JalonController::class, 'terminer'])
+        ->scopeBindings()
+        ->name('projets.jalons.terminer');
 });
 
 Route::middleware('auth')

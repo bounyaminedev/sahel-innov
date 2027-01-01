@@ -152,7 +152,7 @@ un autre projet ou un projet non validé.
 
 ### Tests de l'histoire utilisateur 3
 
-- [ ] T013 [P] [US3] Créer `tests/Feature/JalonTest.php` et
+- [X] T013 [P] [US3] Créer `tests/Feature/JalonTest.php` et
   `tests/Unit/ProjetAvancementTest.php` : ajout, modification, bascule terminé/non terminé, refus
   du titre vide et de l'échéance invalide, refus pour un autre porteur, un projet non validé ou un
   autre rôle, scoping du jalon, calcul 0 %/arrondi/50 %/100 % sans stockage ; citer `data-model.md`
@@ -161,23 +161,23 @@ un autre projet ou un projet non validé.
 
 ### Implémentation de l'histoire utilisateur 3
 
-- [ ] T014 [P] [US3] Créer `app/Http/Requests/StoreJalonRequest.php` et
+- [X] T014 [P] [US3] Créer `app/Http/Requests/StoreJalonRequest.php` et
   `app/Http/Requests/UpdateJalonRequest.php` : autorisation `gererJalons`, règles de validation et
   messages français conformes à `data-model.md` (`Jalon.titre`, `Jalon.echeance`, `Jalon.termine`),
   sans accepter `termine` depuis le formulaire de création/modification.
-- [ ] T015 [US3] Créer `app/Http/Controllers/SuiviProjetController.php` et
+- [X] T015 [US3] Créer `app/Http/Controllers/SuiviProjetController.php` et
   `app/Http/Controllers/JalonController.php` : affichage du suivi privé avec jalons/commentaires/
   avancement, création avec `termine = false`, modification limitée au titre et à l'échéance,
   bascule de `termine` ; utiliser les policies et le scoping de route ; citer `data-model.md`
   (`Projet.statut`, `Projet.porteur_id`, `Jalon.projet_id`, `Jalon.titre`, `Jalon.echeance`,
   `Jalon.termine`, `Commentaire.jalon_id`).
-- [ ] T016 [P] [US3] Créer `resources/views/suivi/show.blade.php` avec l'avancement accessible
+- [X] T016 [P] [US3] Créer `resources/views/suivi/show.blade.php` avec l'avancement accessible
   (pourcentage et barre), les jalons, l'échéance, l'état terminé/non terminé et les formulaires
   d'ajout/modification/bascule affichés selon `@can('gererJalons', $projet)` ; ajouter le bouton
   `Suivi` aux projets validés dans `resources/views/projets/index.blade.php` et
   `resources/views/projets/show.blade.php` ; citer `data-model.md` (`Projet.statut`, `Jalon.titre`,
   `Jalon.echeance`, `Jalon.termine`).
-- [ ] T017 [US3] Déclarer dans `routes/web.php` les routes `projets.suivi`,
+- [X] T017 [US3] Déclarer dans `routes/web.php` les routes `projets.suivi`,
   `projets.jalons.store`, `projets.jalons.update` et `projets.jalons.terminer` avec middleware
   `auth` et scoping du jalon (dépend de T015, T016).
 

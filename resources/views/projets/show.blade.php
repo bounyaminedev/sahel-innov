@@ -58,6 +58,16 @@
                 Retour à mes projets
             </x-button>
 
+            @can('suivre', $projet)
+                <x-button
+                    :href="route('projets.suivi', $projet)"
+                    variant="primary"
+                    class="w-full sm:w-auto"
+                >
+                    Suivi
+                </x-button>
+            @endcan
+
             @can('update', $projet)
                 <x-button
                     :href="route('projets.edit', $projet)"
