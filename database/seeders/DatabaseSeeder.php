@@ -7,6 +7,7 @@ use App\Models\Projet;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,7 +18,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $password = env('DEMO_PASSWORD') ?: 'demo-password';
+        $password = env('DEMO_PASSWORD');
+
+        if (! is_string($password) || trim($password) === '') {
+            if (app()->environment('production')) {
+                throw new RuntimeException(
+                    'La variable d’environnement DEMO_PASSWORD est obligatoire en production.'
+                );
+            }
+
+            $password = 'demo-password';
+        }
 
         User::updateOrCreate(
             ['email' => 'admin@example.test'],
