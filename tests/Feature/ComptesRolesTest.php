@@ -25,6 +25,10 @@ class ComptesRolesTest extends TestCase
             ->get(route('admin.comptes.index'))
             ->assertOk()
             ->assertSee('Comptes et rôles')
+            ->assertSee('Affichage de')
+            ->assertSee('Précédent')
+            ->assertDontSee('Previous')
+            ->assertDontSee('Showing')
             ->assertViewHas('comptes', function ($comptes) {
                 return $comptes->perPage() === 15
                     && $comptes->total() === 16
@@ -37,6 +41,32 @@ class ComptesRolesTest extends TestCase
             ->assertViewHas('comptes', function ($comptes) {
                 return $comptes->count() === 1;
             });
+    }
+
+    public function test_la_navigation_administrateur_affiche_le_lien_de_gestion_des_comptes(): void
+    {
+        $administrateur = User::factory()->administrateur()->create();
+
+        $this->actingAs($administrateur)
+            ->get(route('admin.comptes.index'))
+            ->assertOk()
+            ->assertSee('Administration des projets')
+            ->assertSee('Administration des comptes')
+            ->assertSee(route('admin.comptes.index'));
+    }
+
+    public function test_la_navigation_ne_montre_pas_les_liens_d_administration_aux_non_administrateurs(): void
+    {
+        foreach ([
+            User::factory()->porteur()->create(),
+            User::factory()->mentor()->create(),
+        ] as $utilisateur) {
+            $this->actingAs($utilisateur)
+                ->get(route('projets.index'))
+                ->assertOk()
+                ->assertDontSee('Administration des projets')
+                ->assertDontSee('Administration des comptes');
+        }
     }
 
     public function test_la_liste_des_comptes_affiche_nom_email_role_et_formulaire_de_changement(): void

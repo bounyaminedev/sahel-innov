@@ -299,14 +299,14 @@ parcours F02 validé manuellement.
 
 **Objectif** : cohérence de l'interface, sécurité et validation finale.
 
-- [ ] T044 Mettre à jour la navigation dans `resources/views/layouts/app.blade.php` : liens adaptés
+- [X] T044 Mettre à jour la navigation dans `resources/views/layouts/app.blade.php` : liens adaptés
   au rôle connecté (Mes projets, Administration des comptes, Administration des projets) et liens
   de connexion/déconnexion, responsive 360 px.
-- [ ] T045 [P] Vérification courte : auditer sécurité (policies, form requests, `@csrf`,
+- [X] T045 [P] Vérification courte : auditer sécurité (policies, form requests, `@csrf`,
   échappement, limitation des tentatives), interface française dès 360 px et pagination, scénarios
   de `quickstart.md`, absence de dépendance ajoutée dans `composer.json`/`package.json` et de
   secret dans Git, conformité au schéma `docs/Sahel_Innov_base.sql` ; corriger tout écart.
-- [ ] T047 Exécuter `php artisan test` sur la base PostgreSQL de test dédiée et vérifier que tous
+- [X] T047 Exécuter `php artisan test` sur la base PostgreSQL de test dédiée et vérifier que tous
   les tests RG01–RG07 et autorisations passent ; confirmer qu'aucune commande n'a ciblé la base
   principale `sahel_innov`.
 
