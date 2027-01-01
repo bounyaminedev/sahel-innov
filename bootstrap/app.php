@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -12,9 +13,21 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->redirectGuestsTo('/connexion');
+        $middleware->redirectUsersTo('/projets');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
+            $secondes = (int) ($e->getHeaders()['Retry-After'] ?? 60);
+            $message = __('auth.throttle_general', ['seconds' => $secondes]);
+
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $message], 429, $e->getHeaders());
+            }
+
+            return response($message, 429, $e->getHeaders());
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
