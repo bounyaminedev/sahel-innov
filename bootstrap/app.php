@@ -22,7 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         $middleware->redirectGuestsTo('/connexion');
-        $middleware->redirectUsersTo('/projets');
+        $middleware->redirectUsersTo(
+            fn (Request $request) => $request->user()?->isMentor()
+                ? route('mentor.projets.index')
+                : '/projets',
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (ThrottleRequestsException $e, Request $request) {

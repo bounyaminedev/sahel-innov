@@ -4,7 +4,9 @@ use App\Http\Controllers\Admin\CompteController;
 use App\Http\Controllers\Admin\MentorProjetController;
 use App\Http\Controllers\Admin\ValidationProjetController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\JalonController;
+use App\Http\Controllers\Mentor\ProjetController as MentorProjetsController;
 use App\Http\Controllers\ProjetController;
 use App\Http\Controllers\SuiviProjetController;
 use App\Http\Controllers\VitrineController;
@@ -12,9 +14,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return Auth::check()
-        ? redirect('/projets')
-        : redirect()->route('connexion.create');
+    if (! Auth::check()) {
+        return redirect()->route('connexion.create');
+    }
+
+    return Auth::user()->isMentor()
+        ? redirect()->route('mentor.projets.index')
+        : redirect('/projets');
 })->name('accueil');
 
 Route::get('/vitrine', [VitrineController::class, 'index'])
@@ -77,7 +83,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('/projets/{projet}/jalons/{jalon}/terminer', [JalonController::class, 'terminer'])
         ->scopeBindings()
         ->name('projets.jalons.terminer');
+
+    Route::post('/projets/{projet}/jalons/{jalon}/commentaires', [CommentaireController::class, 'store'])
+        ->scopeBindings()
+        ->name('projets.jalons.commentaires.store');
 });
+
+Route::get('/mentor/projets', [MentorProjetsController::class, 'index'])
+    ->middleware('auth')
+    ->name('mentor.projets.index');
 
 Route::middleware('auth')
     ->prefix('administration/projets')

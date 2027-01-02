@@ -21,7 +21,12 @@ class SuiviProjetController extends Controller
             'mentor',
             'jalons' => fn ($query) => $query
                 ->orderBy('id')
-                ->with(['commentaires.auteur']),
+                ->with([
+                    'commentaires' => fn ($commentaires) => $commentaires
+                        ->orderBy('created_at')
+                        ->orderBy('id')
+                        ->with('auteur'),
+                ]),
         ]);
 
         $avancement = $projet->avancement();

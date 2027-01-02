@@ -197,7 +197,7 @@ le refus des autres rôles ou de l'ancien mentor.
 
 ### Tests de l'histoire utilisateur 4
 
-- [ ] T018 [P] [US4] Créer `tests/Feature/CommentaireTest.php` : liste des seuls projets attribués
+- [X] T018 [P] [US4] Créer `tests/Feature/CommentaireTest.php` : liste des seuls projets attribués
   au mentor, commentaire sur un jalon avec auteur et date, refus du contenu vide, refus du porteur,
   de l'administrateur, d'un mentor non attribué et de l'ancien mentor remplacé ; citer `data-model.md`
   (`Projet.mentor_id`, `Projet.statut`, `Jalon.projet_id`, `Commentaire.jalon_id`,
@@ -205,16 +205,16 @@ le refus des autres rôles ou de l'ancien mentor.
 
 ### Implémentation de l'histoire utilisateur 4
 
-- [ ] T019 [P] [US4] Créer `app/Http/Requests/StoreCommentaireRequest.php` et
+- [X] T019 [P] [US4] Créer `app/Http/Requests/StoreCommentaireRequest.php` et
   `app/Http/Controllers/CommentaireController.php` : autorisation `commenter`, validation du
   contenu non vide et enregistrement dans `commentaires` avec `auteur_id` égal à l'utilisateur
   connecté ; citer `data-model.md` (`Commentaire.jalon_id`, `Commentaire.auteur_id`,
   `Commentaire.contenu`, `Projet.mentor_id`, `Projet.statut`).
-- [ ] T020 [P] [US4] Créer `app/Http/Controllers/Mentor/ProjetController.php` et
+- [X] T020 [P] [US4] Créer `app/Http/Controllers/Mentor/ProjetController.php` et
   `resources/views/mentor/projets/index.blade.php` : liste paginée 10/page des projets validés
   attribués au mentor connecté, état vide, liens vers le suivi ; citer `data-model.md`
   (`Projet.mentor_id`, `Projet.statut`, `Projet.titre`, `Projet.domaine_id`).
-- [ ] T021 [US4] Compléter `resources/views/suivi/show.blade.php` avec les commentaires (auteur et
+- [X] T021 [US4] Compléter `resources/views/suivi/show.blade.php` avec les commentaires (auteur et
   date) et le formulaire de commentaire affiché selon `@can('commenter', $projet)`, déclarer dans
   `routes/web.php` les routes `mentor.projets.index` et `projets.jalons.commentaires.store`, et
   ajouter le lien de navigation mentor dans `resources/views/layouts/app.blade.php` (dépend de

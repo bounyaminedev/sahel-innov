@@ -78,7 +78,7 @@
         @else
             <div class="space-y-4">
                 @foreach ($projet->jalons as $jalon)
-                    <x-card padding="p-5 sm:p-6">
+                    <x-card id="jalon-{{ $jalon->id }}" padding="p-5 sm:p-6">
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div class="min-w-0">
                                 <h3 class="break-words text-base font-semibold text-slate-900">
@@ -99,6 +99,56 @@
                             ])>
                                 {{ $jalon->termine ? 'Terminé' : 'Non terminé' }}
                             </span>
+                        </div>
+
+                        <div class="mt-4 border-t border-stone-100 pt-4">
+                            <h4 class="text-sm font-semibold text-slate-800">Commentaires</h4>
+
+                            @if ($jalon->commentaires->isEmpty())
+                                <p class="mt-2 text-sm text-slate-500">Aucun commentaire pour ce jalon.</p>
+                            @else
+                                <ul class="mt-3 space-y-3">
+                                    @foreach ($jalon->commentaires as $commentaire)
+                                        <li class="rounded-lg bg-stone-50 px-4 py-3">
+                                            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                                                <p class="break-words text-sm font-semibold text-slate-900">
+                                                    {{ $commentaire->auteur->name }}
+                                                </p>
+                                                <p class="text-xs text-slate-500">
+                                                    {{ $commentaire->created_at?->format('d/m/Y') }}
+                                                </p>
+                                            </div>
+                                            <p class="mt-1 whitespace-pre-line break-words text-sm text-slate-700">
+                                                {{ $commentaire->contenu }}
+                                            </p>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @endif
+
+                            @can('commenter', $projet)
+                                <form
+                                    method="POST"
+                                    action="{{ route('projets.jalons.commentaires.store', [$projet, $jalon]) }}"
+                                    class="mt-4 space-y-3"
+                                    novalidate
+                                >
+                                    @csrf
+
+                                    <x-field
+                                        name="contenu"
+                                        id="contenu_{{ $jalon->id }}"
+                                        label="Ajouter un commentaire"
+                                        type="textarea"
+                                        :rows="3"
+                                        :required="true"
+                                    />
+
+                                    <x-button type="submit" variant="primary" size="sm" class="w-full sm:w-auto">
+                                        Commenter le jalon
+                                    </x-button>
+                                </form>
+                            @endcan
                         </div>
 
                         @can('gererJalons', $projet)

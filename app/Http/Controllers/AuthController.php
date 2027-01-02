@@ -82,7 +82,11 @@ class AuthController extends Controller
         RateLimiter::clear($cleLimite);
         $request->session()->regenerate();
 
-        return redirect()->intended('/projets');
+        $destination = $request->user()->isMentor()
+            ? route('mentor.projets.index')
+            : '/projets';
+
+        return redirect()->intended($destination);
     }
 
     /**

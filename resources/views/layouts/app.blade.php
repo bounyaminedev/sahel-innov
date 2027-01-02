@@ -92,6 +92,20 @@
                                 </a>
                             @endif
 
+                            @if (auth()->user()->isMentor())
+                                <a
+                                    href="{{ route('mentor.projets.index') }}"
+                                    @class([
+                                        'rounded-lg px-3 py-2 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950',
+                                        'bg-emerald-900 text-white' => request()->routeIs('mentor.projets.*', 'projets.suivi', 'projets.show'),
+                                        'text-emerald-50 hover:bg-emerald-900 hover:text-white' => ! request()->routeIs('mentor.projets.*', 'projets.suivi', 'projets.show'),
+                                    ])
+                                    @if (request()->routeIs('mentor.projets.*', 'projets.suivi', 'projets.show')) aria-current="page" @endif
+                                >
+                                    Mes projets
+                                </a>
+                            @endif
+
                             @if (auth()->user()->isAdministrateur())
                                 <a
                                     href="{{ route('admin.projets.index') }}"
